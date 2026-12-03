@@ -1,0 +1,65 @@
+digraph level0 {
+  graph [rankdir=TB, splines=true, nodesep=0.5, ranksep=0.95, fontname="DejaVu Sans", pad=0.3, bgcolor=white, newrank=true];
+  node  [fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#222222", fontcolor="#111111", arrowsize=0.7];
+
+  node [shape=box, style=filled, fillcolor="#f6e9a2", color="#222222", penwidth=1.5];
+  hr  [label="HR/Payroll\nSystem"];
+  emp [label="Employee"];
+  mgr [label="Manager"];
+  { rank=same; hr; mgr; emp; }
+
+  node [shape=box, style="rounded,filled", fillcolor="#f6e9a2", color="#222222", penwidth=1.5];
+  p1 [label="1.0\nImport & Maintain\nEmployee Data (ETL)"];
+  p2 [label="2.0\nManage Availability,\nTime-Off & Swaps"];
+  p3 [label="3.0\nSet Shift & Staffing\nRequirements"];
+  p4 [label="4.0\nGenerate Draft\nSchedule (CP-SAT)"];
+  p5 [label="5.0\nReview, Edit &\nPublish Schedule"];
+  p6 [label="6.0\nSend\nNotifications"];
+  p7 [label="7.0\nProduce Overtime &\nCoverage Reports"];
+
+  node [shape=cds, style=filled, fillcolor="#e8f1fb", color="#222222", penwidth=1.5];
+  d1 [label="D1  Employees, Roles\n& Contracts"];
+  d2 [label="D2  Availability &\nTime-Off Requests"];
+  d3 [label="D3  Staffing\nRequirements"];
+  d4 [label="D4  Shift Definitions\n& Scheduling Rules"];
+  d5 [label="D5  Schedules\n& Shifts"];
+  d6 [label="D6  Swap\nRequests"];
+
+  hr  -> p1 [label="Employee, role &\ncontract data"];
+  emp -> p1 [label="Profile & role\ninformation"];
+  p1  -> d1 [label="validated records"];
+
+  emp -> p2 [label="Availability information,\ntime-off request, swap request"];
+  p2  -> emp [label="Time-off request\nstatus"];
+  mgr -> p2 [label="Time-off / swap\napproval"];
+  p2  -> mgr [label="Employee availability,\ntime-off & swap details"];
+  d1  -> p2 [label="employee list"];
+  p2  -> d2 [label="availability &\ntime-off"];
+  p2  -> d6 [label="swap requests"];
+
+  mgr -> p3 [label="Shift requirements,\nstaffing requirements"];
+  p3  -> d3 [label="headcount & roles\nper shift"];
+  p3  -> d4 [label="shifts, hour limits,\nrest rules"];
+
+  d1 -> p4 [label="roles, skills,\ncontract hours"];
+  d2 -> p4 [label="approved availability\n& time-off"];
+  d3 -> p4 [label="required staffing"];
+  d4 -> p4 [label="constraints"];
+  p4 -> d5 [label="draft schedule"];
+
+  d5 -> p5 [label="draft schedule"];
+  d6 -> p5 [label="approved swaps"];
+  p5 -> mgr [label="Generated schedules,\nSchedule conflicts / alerts"];
+  mgr -> p5 [label="Schedule modifications /\napproval"];
+  p5 -> d5 [label="published schedule"];
+  p5 -> emp [label="Published schedule"];
+  p5 -> p6 [label="publish / change\nevent"];
+
+  d1 -> p6 [label="contact details"];
+  p6 -> emp [label="Schedule updates /\nnotifications"];
+
+  d5 -> p7 [label="schedules & hours"];
+  d1 -> p7 [label="contract hours"];
+  p7 -> mgr [label="Overtime and\ncoverage reports"];
+}

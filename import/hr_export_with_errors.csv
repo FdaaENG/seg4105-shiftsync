@@ -1,0 +1,74 @@
+employee_number,first_name,last_name,email,phone,hire_date,status,contract_type,contract_hours,max_hours,hourly_rate,store_name,roles,license_number,license_expiry,is_manager
+E1001,Grace,Tremblay,grace.tremblay.1001@shiftsync-demo.example,613-555-0117,2020-03-12,Active,Full-time,40,44,28.19,Downtown Pharmacy,Shift Lead,,,Y
+E1002,Yuki,Murphy,yuki.murphy.1002@shiftsync-demo.example,613-555-0175,2019-05-10,Active,Full-time,37.5,,62.92,Downtown Pharmacy,Pharmacist,PH-342781,2028-12-28,N
+E1003,Nora,Hart,nora.hart.1003@shiftsync-demo.example,613-555-0154,2021-12-19,Active,Full-time,37.5,44,64.35,Downtown Pharmacy,Pharmacist,PH-368132,2027-01-28,N
+E1004,Zara,Nguyen,zara.nguyen.1004@shiftsync-demo.example,613-555-0105,2019-07-16,Active,Full-time,40,,63.68,Downtown Pharmacy,Pharmacist,PH-790999,2027-06-28,N
+E1005,Kofi,Tremblay,kofi.tremblay.1005@shiftsync-demo.example,613-555-0190,2015-02-02,Active,Part-time,24,,25.28,Downtown Pharmacy,Pharmacy Technician;Cashier,,,N
+E1006,Ivan,Lavoie,ivan.lavoie.1006@shiftsync-demo.example,613-555-0114,2024-06-02,Active,Part-time,24,,26.17,Downtown Pharmacy,Pharmacy Technician;Cashier,,,N
+E1007,Leila,Haddad,leila.haddad.1007@shiftsync-demo.example,613-555-0134,2024-10-27,Leave,Part-time,24,,23.51,Downtown Pharmacy,Pharmacy Technician;Cashier,,,N
+E1008,Mateo,Roy,mateo.roy.1008@shiftsync-demo.example,613-555-0176,2015-12-09,Active,Part-time,24,,17.01,Downtown Pharmacy,Cashier,,,N
+E1009,Samuel,Silva,samuel.silva.1009@shiftsync-demo.example,613-555-0159,2016-09-19,Active,Part-time,20,,17.98,Downtown Pharmacy,Cashier,,,N
+E1010,Omar,Hart,omar.hart.1010@shiftsync-demo.example,613-555-0187,2025-05-13,Active,Part-time,16,,17.20,Downtown Pharmacy,Cashier,,,N
+E1011,Grace,Silva,grace.silva.1011@shiftsync-demo.example,613-555-0194,2015-09-18,Active,Part-time,24,,17.85,Downtown Pharmacy,Cashier,,,N
+E1012,Sofia,Chen,sofia.chen.1012@shiftsync-demo.example,613-555-0134,2016-01-26,Active,Part-time,32,,18.17,Downtown Pharmacy,Cashier,,,N
+E1013,Yuki,Patel,yuki.patel.1013@shiftsync-demo.example,613-555-0134,2024-11-08,Active,Part-time,24,,18.44,Downtown Pharmacy,Cashier,,,N
+E1014,Ines,Murphy,ines.murphy.1014@shiftsync-demo.example,613-555-0140,2022-01-20,Active,Part-time,20,,17.23,Downtown Pharmacy,Cashier;Stock Clerk,,,N
+E1015,Liam,Diallo,liam.diallo.1015@shiftsync-demo.example,613-555-0107,2022-08-28,Active,Part-time,24,,17.71,Downtown Pharmacy,Cashier;Stock Clerk,,,N
+E1016,Nora,Diallo,nora.diallo.1016@shiftsync-demo.example,613-555-0161,2015-09-28,Active,Part-time,20,,18.88,Downtown Pharmacy,Cashier;Stock Clerk,,,N
+E1017,Chloe,Tremblay,chloe.tremblay.1017@shiftsync-demo.example,613-555-0167,2015-01-10,Active,Casual,16,,17.06,Downtown Pharmacy,Stock Clerk,,,N
+E1018,Ivan,Reid,ivan.reid.1018@shiftsync-demo.example,613-555-0121,2016-10-27,Active,Casual,16,,17.70,Downtown Pharmacy,Stock Clerk,,,N
+E1019,Daniel,Reid,daniel.reid.1019@shiftsync-demo.example,613-555-0131,2020-07-07,Active,Casual,16,,16.64,Downtown Pharmacy,Stock Clerk,,,N
+E1020,Tariq,Wong,tariq.wong.1020@shiftsync-demo.example,613-555-0140,2024-04-04,Active,Casual,8,,17.27,Downtown Pharmacy,Stock Clerk,,,N
+E1021,Ava,Haddad,ava.haddad.1021@shiftsync-demo.example,613-555-0153,2018-07-21,Active,Full-time,40,44,27.09,Westside Pharmacy,Shift Lead,,,Y
+E1022,Aisha,Ahmed,aisha.ahmed.1022@shiftsync-demo.example,613-555-0132,2023-08-04,Active,Full-time,37.5,,60.49,Westside Pharmacy,Pharmacist,PH-726635,2027-03-28,N
+E1023,Ethan,Silva,ethan.silva.1023@shiftsync-demo.example,613-555-0182,2019-02-25,Active,Full-time,37.5,44,64.25,Westside Pharmacy,Pharmacist,PH-165039,2028-08-28,N
+E1024,Lena,Hart,lena.hart.1024@shiftsync-demo.example,613-555-0105,2018-06-19,Active,Full-time,37.5,,60.98,Westside Pharmacy,Pharmacist,PH-420445,2028-02-28,N
+E1025,Chloe,Santos,chloe.santos.1025@shiftsync-demo.example,613-555-0116,2019-05-24,Active,Part-time,37.5,,26.19,Westside Pharmacy,Pharmacy Technician;Cashier,,,N
+E1026,Aisha,Reid,aisha.reid.1026@shiftsync-demo.example,613-555-0195,2022-01-09,Active,Part-time,32,,26.88,Westside Pharmacy,Pharmacy Technician;Cashier,,,N
+E1027,Samuel,Bouchard,samuel.bouchard.1027@shiftsync-demo.example,613-555-0199,2021-11-04,Active,Part-time,24,,24.99,Westside Pharmacy,Pharmacy Technician;Cashier,,,N
+E1028,Lena,Wong,lena.wong.1028@shiftsync-demo.example,613-555-0123,2023-08-13,Active,Part-time,16,,17.71,Westside Pharmacy,Cashier,,,N
+E1029,Hugo,Silva,hugo.silva.1029@shiftsync-demo.example,613-555-0133,2017-04-26,Active,Part-time,20,,17.14,Westside Pharmacy,Cashier,,,N
+E1030,Nadia,Reid,nadia.reid.1030@shiftsync-demo.example,613-555-0123,2024-07-06,Active,Part-time,16,,17.83,Westside Pharmacy,Cashier,,,N
+E1031,Amira,Patel,amira.patel.1031@shiftsync-demo.example,613-555-0153,2020-12-04,Active,Part-time,32,,17.25,Westside Pharmacy,Cashier,,,N
+E1032,Lena,Tremblay,lena.tremblay.1032@shiftsync-demo.example,613-555-0192,2017-12-09,Active,Part-time,16,,17.03,Westside Pharmacy,Cashier,,,N
+E1033,Hugo,Chen,hugo.chen.1033@shiftsync-demo.example,613-555-0131,2019-10-18,Active,Part-time,16,,17.67,Westside Pharmacy,Cashier,,,N
+E1034,Ben,Wong,ben.wong.1034@shiftsync-demo.example,613-555-0151,2023-03-17,Active,Part-time,20,,16.76,Westside Pharmacy,Cashier;Stock Clerk,,,N
+E1035,Mohamed,Ivanov,mohamed.ivanov.1035@shiftsync-demo.example,613-555-0198,2020-12-18,Active,Part-time,16,,18.52,Westside Pharmacy,Cashier;Stock Clerk,,,N
+E1036,Ruth,Cohen,ruth.cohen.1036@shiftsync-demo.example,613-555-0148,2023-04-27,Active,Part-time,24,,18.71,Westside Pharmacy,Cashier;Stock Clerk,,,N
+E1037,Jack,Okafor,jack.okafor.1037@shiftsync-demo.example,613-555-0112,2020-02-13,Active,Casual,8,,17.33,Westside Pharmacy,Stock Clerk,,,N
+E1038,Ines,Gagnon,ines.gagnon.1038@shiftsync-demo.example,613-555-0175,2019-10-25,Active,Casual,12,,17.46,Westside Pharmacy,Stock Clerk,,,N
+E1039,Lena,Bouchard,lena.bouchard.1039@shiftsync-demo.example,613-555-0166,2017-07-17,Active,Casual,16,,17.61,Westside Pharmacy,Stock Clerk,,,N
+E1040,Lena,Patel,lena.patel.1040@shiftsync-demo.example,613-555-0125,2023-04-12,Terminated,Casual,16,,17.66,Westside Pharmacy,Stock Clerk,,,N
+E1041,Ethan,Silva,ethan.silva.1041@shiftsync-demo.example,613-555-0112,2025-05-20,Active,Full-time,40,44,28.66,Eastgate Retail,Shift Lead,,,Y
+E1042,Amira,Santos,amira.santos.1042@shiftsync-demo.example,613-555-0194,2015-10-20,Active,Full-time,40,,60.80,Eastgate Retail,Pharmacist,PH-388895,2028-06-28,N
+E1043,Kwame,Lavoie,kwame.lavoie.1043@shiftsync-demo.example,613-555-0178,2023-06-08,Active,Full-time,40,44,62.64,Eastgate Retail,Pharmacist,PH-314685,2028-09-28,N
+E1044,Ruth,Wong,ruth.wong.1044@shiftsync-demo.example,613-555-0112,2020-05-18,Active,Full-time,37.5,,59.63,Eastgate Retail,Pharmacist,PH-586900,2027-05-28,N
+E1045,Omar,Bouchard,omar.bouchard.1045@shiftsync-demo.example,613-555-0179,2024-09-25,Active,Part-time,24,,23.33,Eastgate Retail,Pharmacy Technician;Cashier,,,N
+E1046,Priya,Martin,priya.martin.1046@shiftsync-demo.example,613-555-0148,2021-10-14,Active,Part-time,37.5,,26.96,Eastgate Retail,Pharmacy Technician;Cashier,,,N
+E1047,Leila,Tremblay,leila.tremblay.1047@shiftsync-demo.example,613-555-0151,2024-05-06,Active,Part-time,32,,25.14,Eastgate Retail,Pharmacy Technician;Cashier,,,N
+E1048,Yuki,Bouchard,yuki.bouchard.1048@shiftsync-demo.example,613-555-0150,2022-01-22,Active,Part-time,32,,17.82,Eastgate Retail,Cashier,,,N
+E1049,Ivan,Santos,ivan.santos.1049@shiftsync-demo.example,613-555-0146,2024-12-04,Active,Part-time,20,,17.70,Eastgate Retail,Cashier,,,N
+E1050,Hana,Silva,hana.silva.1050@shiftsync-demo.example,613-555-0121,2018-02-21,Active,Part-time,32,,18.93,Eastgate Retail,Cashier,,,N
+E1051,Mateo,Silva,mateo.silva.1051@shiftsync-demo.example,613-555-0150,2020-04-14,Active,Part-time,20,,18.95,Eastgate Retail,Cashier,,,N
+E1052,Ruth,Patel,ruth.patel.1052@shiftsync-demo.example,613-555-0161,2018-02-03,Active,Part-time,28,,18.58,Eastgate Retail,Cashier,,,N
+E1053,Ines,Santos,ines.santos.1053@shiftsync-demo.example,613-555-0127,2015-02-28,Active,Part-time,28,,18.14,Eastgate Retail,Cashier,,,N
+E1054,Nora,Fraser,nora.fraser.1054@shiftsync-demo.example,613-555-0183,2015-04-08,Active,Part-time,20,,18.43,Eastgate Retail,Cashier;Stock Clerk,,,N
+E1055,Zara,Wong,zara.wong.1055@shiftsync-demo.example,613-555-0161,2019-02-22,Active,Part-time,24,,17.66,Eastgate Retail,Cashier;Stock Clerk,,,N
+E1056,Hugo,Bouchard,hugo.bouchard.1056@shiftsync-demo.example,613-555-0198,2020-10-28,Active,Part-time,16,,17.12,Eastgate Retail,Cashier;Stock Clerk,,,N
+E1057,Mateo,Wong,mateo.wong.1057@shiftsync-demo.example,613-555-0194,2025-05-01,Active,Casual,8,,16.79,Eastgate Retail,Stock Clerk,,,N
+E1058,Marcus,Ivanov,marcus.ivanov.1058@shiftsync-demo.example,613-555-0162,2017-01-22,Active,Casual,12,,17.07,Eastgate Retail,Stock Clerk,,,N
+E1059,Fatima,Gagnon,fatima.gagnon.1059@shiftsync-demo.example,613-555-0111,2019-07-24,Active,Casual,12,,17.18,Eastgate Retail,Stock Clerk,,,N
+E1060,Kofi,Fraser,kofi.fraser.1060@shiftsync-demo.example,613-555-0178,2016-11-10,Active,Casual,8,,16.55,Eastgate Retail,Stock Clerk,,,N
+E2001,Zara,Nguyen,,613-555-0105,2019-07-16,Active,Full-time,40,,63.68,Downtown Pharmacy,Pharmacist,PH-790999,2027-06-28,N
+E1005,Zara,Nguyen,dup.id@shiftsync-demo.example,613-555-0105,2019-07-16,Active,Full-time,40,,63.68,Downtown Pharmacy,Pharmacist,PH-790999,2027-06-28,N
+E2003,Zara,Nguyen,not-an-email,613-555-0105,2019-07-16,Active,Full-time,40,,63.68,Downtown Pharmacy,Pharmacist,PH-790999,2027-06-28,N
+E2004,Zara,Nguyen,omar.hart.1010@shiftsync-demo.example,613-555-0105,2019-07-16,Active,Full-time,40,,63.68,Downtown Pharmacy,Pharmacist,PH-790999,2027-06-28,N
+E2005,Zara,Nguyen,e2005@shiftsync-demo.example,613-555-0105,2022-13-40,Active,Full-time,40,,63.68,Downtown Pharmacy,Pharmacist,PH-790999,2027-06-28,N
+E2006,Zara,Nguyen,e2006@shiftsync-demo.example,613-555-0105,2030-01-01,Active,Full-time,40,,63.68,Downtown Pharmacy,Pharmacist,PH-790999,2027-06-28,N
+E2007,Zara,Nguyen,e2007@shiftsync-demo.example,613-555-0105,2019-07-16,Retired,Full-time,40,,63.68,Downtown Pharmacy,Pharmacist,PH-790999,2027-06-28,N
+E2008,Zara,Nguyen,e2008@shiftsync-demo.example,613-555-0105,2019-07-16,Active,Full-time,50,40,63.68,Downtown Pharmacy,Pharmacist,PH-790999,2027-06-28,N
+E2009,Zara,Nguyen,e2009@shiftsync-demo.example,613-555-0105,2019-07-16,Active,Full-time,40,,63.68,Northgate Pharmacy,Pharmacist,PH-790999,2027-06-28,N
+E2010,Zara,Nguyen,e2010@shiftsync-demo.example,613-555-0105,2019-07-16,Active,Full-time,40,,63.68,Downtown Pharmacy,Barista,PH-790999,2027-06-28,N
+E2011,Zara,Nguyen,e2011@shiftsync-demo.example,613-555-0105,2019-07-16,Active,Full-time,40,,63.68,Downtown Pharmacy,Pharmacist,,,N
+E2012,Zara,Nguyen,e2012@shiftsync-demo.example,613-555-0105,2019-07-16,Active,Full-time,40,,63.68,Downtown Pharmacy,Pharmacist,PH-123456,2025-01-31,N
+E2013,Zara,Nguyen,e2013@shiftsync-demo.example,12-34,2019-07-16,Active,Full-time,40,,63.68,Downtown Pharmacy,Pharmacist,PH-790999,2027-06-28,N

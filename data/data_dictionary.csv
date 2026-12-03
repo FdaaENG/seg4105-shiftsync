@@ -1,0 +1,111 @@
+table,dfd_store,field,type,key,nullable,description
+STORE,D1,store_id,INTEGER,PK,NO,Surrogate key.
+STORE,D1,store_name,VARCHAR(80),UK,NO,"Store name, e.g. 'Downtown Pharmacy'."
+STORE,D1,address,VARCHAR(200),,YES,Street address.
+STORE,D1,timezone,VARCHAR(40),,NO,"IANA time zone, used for shift times and notifications."
+ROLE,D1,role_id,INTEGER,PK,NO,Surrogate key.
+ROLE,D1,role_name,VARCHAR(50),UK,NO,"Pharmacist, Pharmacy Technician, Cashier, Stock Clerk, Shift Lead."
+ROLE,D1,requires_license,BOOLEAN,,NO,TRUE if a professional licence is needed (e.g. pharmacist).
+IMPORT_BATCH,D1,batch_id,INTEGER,PK,NO,Surrogate key.
+IMPORT_BATCH,D1,source_file,VARCHAR(200),,NO,Name of the CSV/API extract that was imported.
+IMPORT_BATCH,D1,started_at,TIMESTAMP,,NO,Import start time.
+IMPORT_BATCH,D1,finished_at,TIMESTAMP,,YES,Import end time (NULL while running).
+IMPORT_BATCH,D1,rows_read,INTEGER,,NO,Rows read from the extract.
+IMPORT_BATCH,D1,rows_loaded,INTEGER,,NO,Rows that passed validation and were loaded.
+IMPORT_BATCH,D1,rows_rejected,INTEGER,,NO,Rows rejected by validation.
+IMPORT_BATCH,D1,status,VARCHAR(10),,NO,"RUNNING, SUCCESS, PARTIAL or FAILED."
+IMPORT_ERROR,D1,error_id,INTEGER,PK,NO,Surrogate key.
+IMPORT_ERROR,D1,batch_id,INTEGER,FK,NO,Import batch that produced the error (IMPORT_BATCH).
+IMPORT_ERROR,D1,source_row,INTEGER,,NO,Row number in the source extract.
+IMPORT_ERROR,D1,field_name,VARCHAR(50),,YES,Offending field.
+IMPORT_ERROR,D1,error_code,VARCHAR(30),,NO,"e.g. MISSING_EMAIL, UNKNOWN_ROLE, DUPLICATE_ID, BAD_HOURS."
+IMPORT_ERROR,D1,message,VARCHAR(200),,NO,Human-readable explanation.
+IMPORT_ERROR,D1,raw_value,VARCHAR(200),,YES,Original value as received.
+EMPLOYEE,D1,employee_id,INTEGER,PK,NO,Surrogate key.
+EMPLOYEE,D1,hr_employee_id,VARCHAR(20),UK,NO,Employee number in the HR/Payroll system (import match key).
+EMPLOYEE,D1,store_id,INTEGER,FK,NO,Home store (STORE).
+EMPLOYEE,D1,first_name,VARCHAR(50),,NO,Given name.
+EMPLOYEE,D1,last_name,VARCHAR(50),,NO,Family name.
+EMPLOYEE,D1,email,VARCHAR(120),UK,NO,Used for login and email notifications.
+EMPLOYEE,D1,phone,VARCHAR(20),,YES,Used for SMS notifications.
+EMPLOYEE,D1,hire_date,DATE,,NO,Date of hire.
+EMPLOYEE,D1,employment_status,VARCHAR(12),,NO,"ACTIVE, ON_LEAVE or TERMINATED."
+EMPLOYEE,D1,contract_type,VARCHAR(12),,NO,"FULL_TIME, PART_TIME or CASUAL."
+EMPLOYEE,D1,contract_hours_week,"DECIMAL(4,1)",,NO,Contracted weekly hours; hours above this count toward overtime.
+EMPLOYEE,D1,max_weekly_hours,"DECIMAL(4,1)",,NO,Hard upper limit of weekly hours (labour law / contract).
+EMPLOYEE,D1,hourly_rate,"DECIMAL(7,2)",,YES,Used only for overtime-cost reporting; restricted access.
+EMPLOYEE,D1,app_role,VARCHAR(10),,NO,EMPLOYEE or MANAGER (access level in ShiftSync).
+EMPLOYEE,D1,notify_channel,VARCHAR(5),,NO,"Preferred channel: EMAIL, SMS or PUSH."
+EMPLOYEE,D1,last_batch_id,INTEGER,FK,YES,Import batch that last created or updated the row (IMPORT_BATCH).
+EMPLOYEE_ROLE,D1,employee_id,INTEGER,"PK, FK",NO,Employee (EMPLOYEE).
+EMPLOYEE_ROLE,D1,role_id,INTEGER,"PK, FK",NO,Role (ROLE).
+EMPLOYEE_ROLE,D1,is_primary,BOOLEAN,,NO,TRUE for the employee's main role.
+EMPLOYEE_ROLE,D1,license_number,VARCHAR(30),,YES,"Professional licence number, if required."
+EMPLOYEE_ROLE,D1,license_expiry,DATE,,YES,Licence expiry; expired licences block pharmacist assignments.
+AVAILABILITY,D2,availability_id,INTEGER,PK,NO,Surrogate key.
+AVAILABILITY,D2,employee_id,INTEGER,FK,NO,Employee (EMPLOYEE).
+AVAILABILITY,D2,day_of_week,SMALLINT,,NO,1 = Monday ... 7 = Sunday.
+AVAILABILITY,D2,start_time,TIME,,NO,Start of the time window.
+AVAILABILITY,D2,end_time,TIME,,NO,End of the time window.
+AVAILABILITY,D2,availability_type,VARCHAR(12),,NO,"AVAILABLE, PREFERRED or UNAVAILABLE."
+AVAILABILITY,D2,effective_from,DATE,,NO,First date the rule applies.
+AVAILABILITY,D2,effective_to,DATE,,YES,Last date the rule applies (NULL = open-ended).
+AVAILABILITY,D2,submitted_at,TIMESTAMP,,NO,When the employee submitted it.
+TIME_OFF_REQUEST,D2,request_id,INTEGER,PK,NO,Surrogate key.
+TIME_OFF_REQUEST,D2,employee_id,INTEGER,FK,NO,Requesting employee (EMPLOYEE).
+TIME_OFF_REQUEST,D2,start_date,DATE,,NO,First day off.
+TIME_OFF_REQUEST,D2,end_date,DATE,,NO,Last day off (>= start_date).
+TIME_OFF_REQUEST,D2,reason_type,VARCHAR(12),,NO,"VACATION, SICK, PERSONAL or OTHER."
+TIME_OFF_REQUEST,D2,status,VARCHAR(10),,NO,"PENDING, APPROVED or REJECTED. Only APPROVED requests become hard constraints."
+TIME_OFF_REQUEST,D2,submitted_at,TIMESTAMP,,NO,Submission time.
+TIME_OFF_REQUEST,D2,decided_by,INTEGER,FK,YES,Manager who decided (EMPLOYEE).
+TIME_OFF_REQUEST,D2,decided_at,TIMESTAMP,,YES,Decision time.
+SHIFT_DEFINITION,D4,shift_def_id,INTEGER,PK,NO,Surrogate key.
+SHIFT_DEFINITION,D4,store_id,INTEGER,FK,NO,Store (STORE).
+SHIFT_DEFINITION,D4,shift_name,VARCHAR(40),,NO,e.g. 'Opening 08:00-16:00'.
+SHIFT_DEFINITION,D4,start_time,TIME,,NO,Shift start.
+SHIFT_DEFINITION,D4,end_time,TIME,,NO,Shift end (may be after midnight).
+SHIFT_DEFINITION,D4,paid_hours,"DECIMAL(4,2)",,NO,Paid hours after unpaid break; used for weekly-hour and overtime constraints.
+SHIFT_DEFINITION,D4,is_late_shift,BOOLEAN,,NO,TRUE for late/closing shifts (fairness objective).
+STAFFING_REQUIREMENT,D3,requirement_id,INTEGER,PK,NO,Surrogate key.
+STAFFING_REQUIREMENT,D3,store_id,INTEGER,FK,NO,Store (STORE).
+STAFFING_REQUIREMENT,D3,shift_def_id,INTEGER,FK,NO,Shift (SHIFT_DEFINITION).
+STAFFING_REQUIREMENT,D3,role_id,INTEGER,FK,NO,Required role (ROLE).
+STAFFING_REQUIREMENT,D3,day_of_week,SMALLINT,,NO,1 = Monday ... 7 = Sunday.
+STAFFING_REQUIREMENT,D3,week_start_date,DATE,,YES,Specific week this applies to; NULL = default weekly pattern.
+STAFFING_REQUIREMENT,D3,min_staff,SMALLINT,,NO,Minimum headcount (hard constraint).
+STAFFING_REQUIREMENT,D3,max_staff,SMALLINT,,YES,"Maximum headcount, if any."
+SCHEDULING_RULE,D4,rule_id,INTEGER,PK,NO,Surrogate key.
+SCHEDULING_RULE,D4,store_id,INTEGER,FK,YES,Store the rule applies to; NULL = all stores.
+SCHEDULING_RULE,D4,rule_code,VARCHAR(30),,NO,"MAX_WEEKLY_HOURS, MIN_REST_HOURS, MAX_CONSEC_DAYS, FAIR_WEEKENDS, FAIR_LATE_SHIFTS, MIN_OVERTIME."
+SCHEDULING_RULE,D4,rule_class,VARCHAR(4),,NO,HARD (never broken) or SOFT (optimized).
+SCHEDULING_RULE,D4,rule_value,"DECIMAL(6,2)",,YES,"Numeric limit, e.g. 11 (rest hours)."
+SCHEDULING_RULE,D4,weight,INTEGER,,YES,Objective weight for SOFT rules.
+SCHEDULING_RULE,D4,source,VARCHAR(30),,NO,"LABOUR_LAW, CONTRACT or COMPANY_POLICY."
+SCHEDULING_RULE,D4,is_active,BOOLEAN,,NO,Rule currently enforced.
+SCHEDULE,D5,schedule_id,INTEGER,PK,NO,Surrogate key.
+SCHEDULE,D5,store_id,INTEGER,FK,NO,Store (STORE).
+SCHEDULE,D5,week_start_date,DATE,,NO,Monday of the scheduled week.
+SCHEDULE,D5,version_no,SMALLINT,,NO,Increases each time the solver is re-run.
+SCHEDULE,D5,status,VARCHAR(10),,NO,"DRAFT, PUBLISHED or ARCHIVED."
+SCHEDULE,D5,solver_status,VARCHAR(10),,YES,"OPTIMAL, FEASIBLE or INFEASIBLE (CP-SAT result)."
+SCHEDULE,D5,solver_runtime_sec,"DECIMAL(7,2)",,YES,Solve time; evidence for the under-5-minutes criterion.
+SCHEDULE,D5,objective_value,"DECIMAL(12,2)",,YES,Value of the soft-goal objective.
+SCHEDULE,D5,generated_at,TIMESTAMP,,YES,Generation time.
+SCHEDULE,D5,published_by,INTEGER,FK,YES,Manager who published it (EMPLOYEE).
+SCHEDULE,D5,published_at,TIMESTAMP,,YES,Publication time.
+SHIFT_ASSIGNMENT,D5,assignment_id,INTEGER,PK,NO,Surrogate key.
+SHIFT_ASSIGNMENT,D5,schedule_id,INTEGER,FK,NO,Schedule (SCHEDULE).
+SHIFT_ASSIGNMENT,D5,employee_id,INTEGER,FK,NO,Assigned employee (EMPLOYEE).
+SHIFT_ASSIGNMENT,D5,shift_def_id,INTEGER,FK,NO,Shift type (SHIFT_DEFINITION).
+SHIFT_ASSIGNMENT,D5,role_id,INTEGER,FK,NO,Role worked on this shift (ROLE).
+SHIFT_ASSIGNMENT,D5,shift_date,DATE,,NO,Calendar date of the shift.
+SHIFT_ASSIGNMENT,D5,source,VARCHAR(7),,NO,SOLVER or MANUAL (manager edit).
+SWAP_REQUEST,D6,swap_id,INTEGER,PK,NO,Surrogate key.
+SWAP_REQUEST,D6,assignment_id,INTEGER,FK,NO,Shift to be given up (SHIFT_ASSIGNMENT).
+SWAP_REQUEST,D6,requester_id,INTEGER,FK,NO,Employee asking (EMPLOYEE).
+SWAP_REQUEST,D6,target_employee_id,INTEGER,FK,YES,Proposed replacement; NULL = open to anyone eligible (EMPLOYEE).
+SWAP_REQUEST,D6,status,VARCHAR(10),,NO,"PENDING, APPROVED, REJECTED or CANCELLED."
+SWAP_REQUEST,D6,requested_at,TIMESTAMP,,NO,Request time.
+SWAP_REQUEST,D6,decided_by,INTEGER,FK,YES,Manager who decided (EMPLOYEE).
+SWAP_REQUEST,D6,decided_at,TIMESTAMP,,YES,Decision time.

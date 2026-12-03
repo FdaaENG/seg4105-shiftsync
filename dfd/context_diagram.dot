@@ -1,0 +1,30 @@
+digraph context {
+  graph [rankdir=LR, splines=true, nodesep=0.8, ranksep=3.4, nodesep=0.35, fontname="DejaVu Sans", pad=0.3, bgcolor=white];
+  node  [fontname="DejaVu Sans", fontsize=12];
+  edge  [fontname="DejaVu Sans", fontsize=10, color="#222222", fontcolor="#111111", arrowsize=0.8];
+
+  sys [label="0\nShiftSync\n(Employee Scheduling System)", shape=box, style="rounded,filled", fillcolor="#f6e9a2", color="#222222", penwidth=1.5, width=2.6, height=1.6];
+  emp [label="Employee", shape=box, style=filled, fillcolor="#f6e9a2", color="#222222", penwidth=1.5, width=1.8, height=2.0];
+  mgr [label="Manager", shape=box, style=filled, fillcolor="#f6e9a2", color="#222222", penwidth=1.5, width=1.8, height=2.0];
+  hr  [label="HR/Payroll\nSystem", shape=box, style=filled, fillcolor="#f6e9a2", color="#222222", penwidth=1.5, width=1.8, height=1.0];
+
+  emp -> sys [label="Availability information"];
+  emp -> sys [label="Time-off request"];
+  emp -> sys [label="Shift swap request *"];
+  emp -> sys [label="Profile and role information"];
+  sys -> emp [label="Published schedule"];
+  sys -> emp [label="Time-off request status"];
+  sys -> emp [label="Schedule updates / notifications"];
+
+  mgr -> sys [label="Shift requirements"];
+  mgr -> sys [label="Staffing requirements"];
+  mgr -> sys [label="Schedule modifications / approval"];
+  sys -> mgr [label="Generated schedules"];
+  sys -> mgr [label="Schedule conflicts / alerts"];
+  sys -> mgr [label="Employee availability, time-off\nand swap details *"];
+  sys -> mgr [label="Overtime and coverage reports *"];
+
+  hr -> sys [label="Employee, role and\ncontract data *", constraint=false];
+
+  { rank=same; sys; hr; }
+}
