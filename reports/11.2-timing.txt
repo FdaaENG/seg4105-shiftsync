@@ -1,0 +1,5 @@
+﻿Run 1 | CLI process: 3.663077 s | CP-SAT 0.035154 s | model and solve 0.054969 s | load through solution 0.150053 s
+Run 2 | CLI process: 3.574185 s | CP-SAT 0.045289 s | model and solve 0.072791 s | load through solution 0.260889 s
+Run 3 | CLI process: 2.602217 s | CP-SAT 0.035515 s | model and solve 0.050263 s | load through solution 0.155471 s
+Run 4 | CLI process: 2.812682 s | CP-SAT 0.027418 s | model and solve 0.043638 s | load through solution 0.166202 s
+Run 5 | CLI process: 2.513971 s | CP-SAT 0.023669 s | model and solve 0.034680 s | load through solution 0.113451 s

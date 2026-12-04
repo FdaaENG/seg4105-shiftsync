@@ -1,0 +1,8 @@
+ShiftSync - Monte Carlo schedule simulation
+Iterations: 100,000, seed: 4105
+Sampling: Modified beta-PERT with lambda=4
+Mean: 16.014 weeks; median: 16.012 weeks
+Standard deviation: 0.959 weeks
+P10: 14.779; P80: 16.826; P90: 17.246; P95: 17.595 weeks
+P(complete <= 16 weeks): 49.55%
+Criticality: A=100.0%, B=100.0%, C=94.2%, D=2.2%, E=96.5%, F=100.0%, G=100.0%, H=100.0%, J=100.0%, K=100.0%, L=100.0%, M=100.0%, N=3.5%, O=0.0%, P=0.0%
