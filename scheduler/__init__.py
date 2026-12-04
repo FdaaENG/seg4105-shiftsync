@@ -1,0 +1,1 @@
+"""ShiftSync weekly scheduling prototype."""
