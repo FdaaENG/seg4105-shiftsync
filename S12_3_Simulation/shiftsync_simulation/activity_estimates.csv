@@ -1,0 +1,16 @@
+ID,Activity,Predecessors,Optimistic,Most_likely,Pessimistic,PERT_expected,PERT_variance
+A,Gather scheduling requirements,-,1,2,3,2.0,0.1111111111111111
+B,Validate rules and approve requirements,A,0.5,1,1.5,1.0,0.027777777777777776
+C,System architecture and data design,B,1,2,3,2.0,0.1111111111111111
+D,Interface and workflow design,B,0.5,1,2,1.0833333333333333,0.0625
+E,Design integration and approval,"C, D",0.5,1,1.5,1.0,0.027777777777777776
+N,HR data mapping and export preparation,B,1,2,3,2.0,0.1111111111111111
+F,HR import and hard-constraint solver,"E, N",1,2,3,2.0,0.1111111111111111
+G,Manager interface and soft-goal optimization,F,1,2,3,2.0,0.1111111111111111
+H,"Employee interface, shift swaps and tuning",G,1,2,3,2.0,0.1111111111111111
+O,Test planning and test-data preparation,E,1,2,3,2.0,0.1111111111111111
+P,Notifications and reporting modules,F,1,2,3,2.0,0.1111111111111111
+J,System and constraint testing,"H, O, P",0.5,1,1.5,1.0,0.027777777777777776
+K,Performance/security testing and sign-off,J,0.5,1,1.5,1.0,0.027777777777777776
+L,One-store pilot and feedback,K,0.5,1,1.5,1.0,0.027777777777777776
+M,Three-store rollout and go-live,L,0.5,1,1.5,1.0,0.027777777777777776
